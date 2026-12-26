@@ -94,7 +94,7 @@ Error GNUPropertyRewriter::sectionInitializer() {
 Expected<uint32_t> GNUPropertyRewriter::decodeGNUPropertyNote(StringRef Desc) {
   DataExtractor DE(Desc, BC.AsmInfo->isLittleEndian());
   DataExtractor::Cursor Cursor(0);
-  const uint32_t Align = BC.AsmInfo->getCodePointerSize();
+  const uint32_t Align = BC.AsmInfo->getABIPointerSize();
 
   std::optional<uint32_t> Features = 0;
   while (Cursor && !DE.eof(Cursor)) {

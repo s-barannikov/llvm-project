@@ -2866,7 +2866,7 @@ void MCAsmStreamer::emitDwarfLineEndEntry(MCSection *Section,
     EndLabel = TextSection->getEndSymbol(Ctx);
   const MCAsmInfo &AsmInfo = Ctx.getAsmInfo();
   emitDwarfAdvanceLineAddr(INT64_MAX, LastLabel, EndLabel,
-                           AsmInfo.getCodePointerSize());
+                           AsmInfo.getABIPointerSize());
 }
 
 // Generate DWARF line sections for assembly mode without .loc/.file

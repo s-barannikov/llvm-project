@@ -377,7 +377,7 @@ public:
   /// Return information about data layout.
   const DataLayout &getDataLayout() const;
 
-  /// Return the pointer size in bytes from the target triple.
+  /// Return the pointer size in bytes for address space 0.
   unsigned getPointerSize() const { return PointerSize; }
 
   /// Return information about subtarget.

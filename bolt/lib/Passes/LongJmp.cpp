@@ -574,7 +574,7 @@ Error LongJmpPass::relaxStub(BinaryBasicBlock &StubBB, bool &Modified) {
 
   const static int RangeShortJmp = BC.MIB->getShortJmpEncodingSize();
   const static int RangeSingleInstr = BC.MIB->getUncondBranchEncodingSize();
-  const static int CodePointerSizeBits = BC.AsmInfo->getCodePointerSize() * 8;
+  const static int CodePointerSizeBits = BC.AsmInfo->getABIPointerSize() * 8;
 
   // Reject non-call users of existing stubs that clobber x16
   if (Bits == RangeShortJmp || Bits == CodePointerSizeBits) {
@@ -630,7 +630,7 @@ Error LongJmpPass::relaxStub(BinaryBasicBlock &StubBB, bool &Modified) {
                     << Twine::utohexstr(PageOffset)
                     << " RealTargetSym = " << RealTargetSym->getName() << "\n");
   relaxStubToLongJmp(StubBB, RealTargetSym);
-  StubBits[&StubBB] = static_cast<int>(BC.AsmInfo->getCodePointerSize() * 8);
+  StubBits[&StubBB] = static_cast<int>(BC.AsmInfo->getABIPointerSize() * 8);
   Modified = true;
   return Error::success();
 }

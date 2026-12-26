@@ -133,7 +133,7 @@ void InstrumentationRuntimeLibrary::emitBinary(BinaryContext &BC,
 
   auto emitValue = [&BC, &Streamer, emitDataPadding,
                     emitLabel](MCSymbol *Symbol, const MCExpr *Value) {
-    const unsigned Psize = BC.AsmInfo->getCodePointerSize();
+    const unsigned Psize = BC.AsmInfo->getABIPointerSize();
     emitDataPadding(Psize);
     emitLabel(Symbol);
     if (Value)

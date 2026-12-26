@@ -55,7 +55,7 @@ X86MCAsmInfoDarwin::X86MCAsmInfoDarwin(const Triple &T,
     : MCAsmInfoDarwin(Options) {
   bool is64Bit = T.isX86_64();
   if (is64Bit)
-    CodePointerSize = CalleeSaveStackSlotSize = 8;
+    ABIPointerSize = CalleeSaveStackSlotSize = 8;
 
   AssemblerDialect = X86_MC::getCLOpts(Options).asm_syntax;
 
@@ -102,7 +102,7 @@ X86ELFMCAsmInfo::X86ELFMCAsmInfo(const Triple &T,
   // For ELF, x86-64 pointer size depends on the ABI.
   // For x86-64 without the x32 ABI, pointer size is 8. For x86 and for x86-64
   // with the x32 ABI, pointer size remains the default 4.
-  CodePointerSize = (is64Bit && !isX32) ? 8 : 4;
+  ABIPointerSize = (is64Bit && !isX32) ? 8 : 4;
 
   // OTOH, stack slot size is always 8 for x86-64, even with the x32 ABI.
   CalleeSaveStackSlotSize = is64Bit ? 8 : 4;
@@ -123,7 +123,7 @@ X86MCAsmInfoMicrosoft::X86MCAsmInfoMicrosoft(const Triple &Triple,
     : MCAsmInfoMicrosoft(Options) {
   if (Triple.isX86_64()) {
     InternalSymbolPrefix = ".L";
-    CodePointerSize = 8;
+    ABIPointerSize = 8;
     WinEHEncodingType = WinEH::EncodingType::Itanium;
   } else {
     // 32-bit X86 doesn't use CFI, so this isn't a real encoding type. It's just
@@ -158,7 +158,7 @@ X86MCAsmInfoGNUCOFF::X86MCAsmInfoGNUCOFF(const Triple &Triple,
          "Windows and UEFI are the only supported COFF targets");
   if (Triple.isX86_64()) {
     InternalSymbolPrefix = ".L";
-    CodePointerSize = 8;
+    ABIPointerSize = 8;
     WinEHEncodingType = WinEH::EncodingType::Itanium;
   }
 

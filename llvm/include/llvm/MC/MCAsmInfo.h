@@ -84,8 +84,14 @@ protected:
   // Properties to be set by the target writer, used to configure asm printer.
   //
 
-  /// Code pointer size in bytes.  Default is 4.
-  unsigned CodePointerSize = 4;
+  /// Default pointer size in bytes for the target ABI. Default is 4.
+  ///
+  /// This is used for both code and data pointers. It is available without
+  /// IR or DataLayout and is not a per-address-space query; use
+  /// DataLayout::getPointerSize() when an address space matters. It is also
+  /// distinct from the object-file address width and the DWARF address
+  /// encoding width.
+  unsigned ABIPointerSize = 4;
 
   /// Size of the stack slot reserved for callee-saved registers, in bytes.
   /// Default is same as pointer size.
@@ -488,8 +494,8 @@ public:
 
   unsigned getAsmMacroMaxNestingDepth() const;
 
-  /// Get the code pointer size in bytes.
-  unsigned getCodePointerSize() const { return CodePointerSize; }
+  /// Get the default pointer size in bytes for the target ABI.
+  unsigned getABIPointerSize() const { return ABIPointerSize; }
 
   /// Get the callee-saved register stack slot
   /// size in bytes.

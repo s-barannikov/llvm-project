@@ -599,7 +599,7 @@ void MCObjectStreamer::emitDwarfLineEndEntry(MCSection *Section,
 
   const MCAsmInfo &AsmInfo = Ctx.getAsmInfo();
   emitDwarfAdvanceLineAddr(INT64_MAX, LastLabel, EndLabel,
-                           AsmInfo.getCodePointerSize());
+                           AsmInfo.getABIPointerSize());
 }
 
 void MCObjectStreamer::emitDwarfAdvanceFrameAddr(const MCSymbol *LastLabel,

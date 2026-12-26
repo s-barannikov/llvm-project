@@ -143,7 +143,7 @@ AArch64MCAsmInfoDarwin::AArch64MCAsmInfoDarwin(bool IsILP32,
   SeparatorString = "%%";
   CommentString = ";";
   CalleeSaveStackSlotSize = 8;
-  CodePointerSize = IsILP32 ? 4 : 8;
+  ABIPointerSize = IsILP32 ? 4 : 8;
 
   AlignmentIsInBytes = false;
   SupportsDebugInformation = true;
@@ -193,7 +193,7 @@ AArch64MCAsmInfoELF::AArch64MCAsmInfoELF(const Triple &T,
   AssemblerDialect =
       AArch64_MC::getCLOpts(Options).neon_syntax.value_or(AArch64::Generic);
 
-  CodePointerSize = T.getEnvironment() == Triple::GNUILP32 ? 4 : 8;
+  ABIPointerSize = T.getEnvironment() == Triple::GNUILP32 ? 4 : 8;
 
   // ".comm align is in bytes but .align is pow-2."
   AlignmentIsInBytes = false;
@@ -245,7 +245,7 @@ AArch64MCAsmInfoMicrosoftCOFF::AArch64MCAsmInfoMicrosoftCOFF(
 
   AlignmentIsInBytes = false;
   SupportsDebugInformation = true;
-  CodePointerSize = 8;
+  ABIPointerSize = 8;
 
   CommentString = "//";
   WinEHEncodingType = WinEH::EncodingType::Itanium;
@@ -270,7 +270,7 @@ AArch64MCAsmInfoGNUCOFF::AArch64MCAsmInfoGNUCOFF(const MCTargetOptions &Options)
 
   AlignmentIsInBytes = false;
   SupportsDebugInformation = true;
-  CodePointerSize = 8;
+  ABIPointerSize = 8;
 
   CommentString = "//";
   WinEHEncodingType = WinEH::EncodingType::Itanium;

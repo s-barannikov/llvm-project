@@ -19,7 +19,7 @@ NVPTXMCAsmInfo::NVPTXMCAsmInfo(const Triple &TheTriple,
                                const MCTargetOptions &Options)
     : MCAsmInfo(Options) {
   if (TheTriple.getArch() == Triple::nvptx64) {
-    CodePointerSize = CalleeSaveStackSlotSize = 8;
+    ABIPointerSize = CalleeSaveStackSlotSize = 8;
   }
 
   CommentString = "//";

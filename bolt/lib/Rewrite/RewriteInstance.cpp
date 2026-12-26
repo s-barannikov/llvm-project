@@ -1627,7 +1627,7 @@ Error RewriteInstance::discoverRtInitAddress() {
                              "DT_INIT or DT_INIT_ARRAY");
   }
 
-  if (*BC->InitArraySize < BC->AsmInfo->getCodePointerSize()) {
+  if (*BC->InitArraySize < BC->AsmInfo->getABIPointerSize()) {
     return createStringError(std::errc::not_supported,
                              "Need at least 1 DT_INIT_ARRAY slot");
   }
@@ -1686,7 +1686,7 @@ Error RewriteInstance::discoverRtFiniAddress() {
         "Instrumentation needs either DT_FINI or DT_FINI_ARRAY");
   }
 
-  if (*BC->FiniArraySize < BC->AsmInfo->getCodePointerSize()) {
+  if (*BC->FiniArraySize < BC->AsmInfo->getABIPointerSize()) {
     return createStringError(std::errc::not_supported,
                              "Need at least 1 DT_FINI_ARRAY slot");
   }
@@ -2002,7 +2002,7 @@ void RewriteInstance::createPLTBinaryFunction(uint64_t TargetAddress,
     return;
 
   auto setPLTSymbol = [&](BinaryFunction *BF, StringRef Name) {
-    const unsigned PtrSize = BC->AsmInfo->getCodePointerSize();
+    const unsigned PtrSize = BC->AsmInfo->getABIPointerSize();
     MCSymbol *TargetSymbol = BC->registerNameAtAddress(
         Name.str() + "@GOT", TargetAddress, PtrSize, PtrSize);
     BF->setPLTSymbol(TargetSymbol);
@@ -2509,7 +2509,7 @@ void RewriteInstance::relocateEHFrameSection() {
          "Relocated eh_frame section should be preregistered.");
   DWARFDataExtractor DE(EHFrameSection->getContents(),
                         BC->AsmInfo->isLittleEndian(),
-                        BC->AsmInfo->getCodePointerSize());
+                        BC->AsmInfo->getABIPointerSize());
   auto createReloc = [&](uint64_t Value, uint64_t Offset, uint64_t DwarfType) {
     if (DwarfType == dwarf::DW_EH_PE_omit)
       return;
@@ -3210,7 +3210,7 @@ void RewriteInstance::readDynamicRelrRelocations(BinarySection &Section) {
   });
 
   const uint32_t RType = BC->getRelocationHandler().getRelative();
-  const uint8_t PSize = BC->AsmInfo->getCodePointerSize();
+  const uint8_t PSize = BC->AsmInfo->getABIPointerSize();
   const uint64_t MaxDelta = ((CHAR_BIT * DynamicRelrEntrySize) - 1) * PSize;
 
   auto ExtractAddendValue = [&](uint64_t Address) -> uint64_t {
@@ -6298,7 +6298,7 @@ void RewriteInstance::patchELFAllocatableRelrSection(
     return;
 
   raw_fd_ostream &OS = Out->os();
-  const uint8_t PSize = BC->AsmInfo->getCodePointerSize();
+  const uint8_t PSize = BC->AsmInfo->getABIPointerSize();
   const uint64_t MaxDelta = ((CHAR_BIT * DynamicRelrEntrySize) - 1) * PSize;
 
   auto FixAddend = [&](const BinarySection &Section, const Relocation &Rel,
@@ -7122,7 +7122,7 @@ void RewriteInstance::writeEHFrameHeader() {
                              NewEHFrameSection->getOutputAddress());
   Error E = NewEHFrame.parse(DWARFDataExtractor(
       NewEHFrameSection->getOutputContents(), BC->AsmInfo->isLittleEndian(),
-      BC->AsmInfo->getCodePointerSize()));
+      BC->AsmInfo->getABIPointerSize()));
   check_error(std::move(E), "failed to parse EH frame");
 
   uint64_t RelocatedEHFrameAddress = 0;
@@ -7137,7 +7137,7 @@ void RewriteInstance::writeEHFrameHeader() {
                                    RelocatedEHFrameAddress);
   Error Er = RelocatedEHFrame.parse(DWARFDataExtractor(
       RelocatedEHFrameContents, BC->AsmInfo->isLittleEndian(),
-      BC->AsmInfo->getCodePointerSize()));
+      BC->AsmInfo->getABIPointerSize()));
   check_error(std::move(Er), "failed to parse EH frame");
 
   LLVM_DEBUG(dbgs() << "BOLT: writing a new " << getEHFrameHdrSectionName()

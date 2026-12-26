@@ -178,7 +178,7 @@ PPCELFMCAsmInfo::PPCELFMCAsmInfo(bool is64Bit, const Triple &T,
   NeedsLocalForSize = true;
 
   if (is64Bit) {
-    CodePointerSize = CalleeSaveStackSlotSize = 8;
+    ABIPointerSize = CalleeSaveStackSlotSize = 8;
   }
   IsLittleEndian =
       T.getArch() == Triple::ppc64le || T.getArch() == Triple::ppcle;
@@ -216,7 +216,7 @@ PPCXCOFFMCAsmInfo::PPCXCOFFMCAsmInfo(bool Is64Bit, const Triple &T,
     : MCAsmInfoXCOFF(Options) {
   if (T.getArch() == Triple::ppc64le || T.getArch() == Triple::ppcle)
     report_fatal_error("XCOFF is not supported for little-endian targets");
-  CodePointerSize = CalleeSaveStackSlotSize = Is64Bit ? 8 : 4;
+  ABIPointerSize = CalleeSaveStackSlotSize = Is64Bit ? 8 : 4;
 
   // A size of 8 is only supported by the assembler under 64-bit.
   Data64bitsDirective = Is64Bit ? "\t.vbyte\t8, " : nullptr;

@@ -363,7 +363,7 @@ void X86InstPrinterCommon::printPCRelImm(const MCInst *MI, uint64_t Address,
   if (Op.isImm()) {
     if (PrintBranchImmAsAddress) {
       uint64_t Target = Address + Op.getImm();
-      if (MAI.getCodePointerSize() == 4)
+      if (MAI.getABIPointerSize() == 4)
         Target &= 0xffffffff;
       markup(O, Markup::Target) << formatHex(Target);
     } else

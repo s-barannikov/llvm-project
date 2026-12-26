@@ -518,7 +518,7 @@ public:
 
   /// Return size of an entry for the given jump table \p Type.
   uint64_t getJumpTableEntrySize(JumpTable::JumpTableType Type) const {
-    return Type == JumpTable::JTT_PIC ? 4 : AsmInfo->getCodePointerSize();
+    return Type == JumpTable::JTT_PIC ? 4 : AsmInfo->getABIPointerSize();
   }
 
   /// Return JumpTable containing a given \p Address.
@@ -549,7 +549,7 @@ public:
       llvm_unreachable("unknown encoding");
     case dwarf::DW_EH_PE_absptr:
     case dwarf::DW_EH_PE_signed:
-      return AsmInfo->getCodePointerSize();
+      return AsmInfo->getABIPointerSize();
     case dwarf::DW_EH_PE_udata2:
     case dwarf::DW_EH_PE_sdata2:
       return 2;
@@ -1491,7 +1491,7 @@ public:
 
   /// Special case of getUnsignedValueAtAddress() that uses a pointer size.
   ErrorOr<uint64_t> getPointerAtAddress(uint64_t Address) const {
-    return getUnsignedValueAtAddress(Address, AsmInfo->getCodePointerSize());
+    return getUnsignedValueAtAddress(Address, AsmInfo->getABIPointerSize());
   }
 
   /// Replaces all references to \p ChildBF with \p ParentBF. \p ChildBF is then

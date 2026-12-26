@@ -32,7 +32,7 @@ static void printSpecifierExpr(const MCAsmInfo &MAI, raw_ostream &OS,
 RISCVMCAsmInfo::RISCVMCAsmInfo(const Triple &TT, const MCTargetOptions &Options)
     : MCAsmInfoELF(TT, Options) {
   IsLittleEndian = TT.isLittleEndian();
-  CodePointerSize = CalleeSaveStackSlotSize = TT.isArch64Bit() ? 8 : 4;
+  ABIPointerSize = CalleeSaveStackSlotSize = TT.isArch64Bit() ? 8 : 4;
   CommentString = "#";
   AlignmentIsInBytes = false;
   SupportsDebugInformation = true;
@@ -52,7 +52,7 @@ RISCVMCAsmInfo::RISCVMCAsmInfo(const Triple &TT, const MCTargetOptions &Options)
 
 RISCVMCAsmInfoDarwin::RISCVMCAsmInfoDarwin(const MCTargetOptions &Options)
     : MCAsmInfoDarwin(Options) {
-  CodePointerSize = 4;
+  ABIPointerSize = 4;
   InternalSymbolPrefix = "L";
   SeparatorString = "%%";
   CommentString = ";";

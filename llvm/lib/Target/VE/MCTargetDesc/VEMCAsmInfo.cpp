@@ -78,7 +78,7 @@ VEELFMCAsmInfo::VEELFMCAsmInfo(const Triple &TheTriple,
                                const MCTargetOptions &Options)
     : MCAsmInfoELF(TheTriple, Options) {
 
-  CodePointerSize = CalleeSaveStackSlotSize = 8;
+  ABIPointerSize = CalleeSaveStackSlotSize = 8;
   MaxInstLength = MinInstAlignment = 8;
 
   // VE uses ".*byte" directive for unaligned data.

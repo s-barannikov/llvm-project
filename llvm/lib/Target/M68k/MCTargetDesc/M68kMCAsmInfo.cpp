@@ -29,7 +29,7 @@ constexpr auto atSpecifiers = BUILD_ENUM_STRINGS(AtSpecifierDefs);
 M68kELFMCAsmInfo::M68kELFMCAsmInfo(const Triple &T,
                                    const MCTargetOptions &Options)
     : MCAsmInfoELF(T, Options) {
-  CodePointerSize = 4;
+  ABIPointerSize = 4;
   CalleeSaveStackSlotSize = 4;
 
   IsLittleEndian = false;

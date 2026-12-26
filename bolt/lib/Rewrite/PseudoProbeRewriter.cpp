@@ -333,7 +333,7 @@ void PseudoProbeRewriter::encodePseudoProbes() {
       EmitSLEB128IntValue(Delta);
     } else {
       // Emit absolute address for encoding the first pseudo probe.
-      uint32_t AddrSize = BC.AsmInfo->getCodePointerSize();
+      uint32_t AddrSize = BC.AsmInfo->getABIPointerSize();
       EmitInt(CurProbe->getAddress(), AddrSize);
     }
   };

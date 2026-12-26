@@ -596,7 +596,7 @@ int main(int argc, char **argv) {
       return 1;
     }
     // 32-bit targets don't support DWARF64, which requires 64-bit relocations.
-    if (MAI->getCodePointerSize() < 8) {
+    if (MAI->getABIPointerSize() < 8) {
       errs() << ProgName
              << ": the 64-bit DWARF format is only supported for 64-bit "
                 "targets\n";

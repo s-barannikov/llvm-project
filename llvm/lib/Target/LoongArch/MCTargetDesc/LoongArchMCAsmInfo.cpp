@@ -237,7 +237,7 @@ LoongArchMCExpr::Specifier LoongArch::parseSpecifier(StringRef name) {
 LoongArchMCAsmInfo::LoongArchMCAsmInfo(const Triple &TT,
                                        const MCTargetOptions &Options)
     : MCAsmInfoELF(TT, Options) {
-  CodePointerSize = CalleeSaveStackSlotSize = TT.isArch64Bit() ? 8 : 4;
+  ABIPointerSize = CalleeSaveStackSlotSize = TT.isArch64Bit() ? 8 : 4;
   AlignmentIsInBytes = false;
   Data8bitsDirective = "\t.byte\t";
   Data16bitsDirective = "\t.half\t";

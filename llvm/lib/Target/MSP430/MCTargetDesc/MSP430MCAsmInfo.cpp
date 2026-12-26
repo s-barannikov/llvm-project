@@ -20,7 +20,7 @@ MSP430MCAsmInfo::MSP430MCAsmInfo(const Triple &TT,
   // also store 16-bit pointers as 32-bit pointers in DWARF, because using
   // 32-bit DWARF pointers is already a working and tested path for LLDB
   // as well.
-  CodePointerSize = 4;
+  ABIPointerSize = 4;
   CalleeSaveStackSlotSize = 2;
 
   CommentString = ";";

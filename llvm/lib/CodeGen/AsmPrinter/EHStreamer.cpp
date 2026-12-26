@@ -690,7 +690,7 @@ MCSymbol *EHStreamer::emitExceptionTable() {
         // For non-PIC we can simply use the absolute value.
         Asm->emitEncodingByte(dwarf::DW_EH_PE_absptr, "@LPStart");
         Asm->OutStreamer->emitSymbolValue(LandingPadRange->FragmentBeginLabel,
-                                          Asm->MAI.getCodePointerSize());
+                                          Asm->MAI.getABIPointerSize());
       } else {
         // For PIC mode, we Emit a PC-relative address for LPStart.
         Asm->emitEncodingByte(dwarf::DW_EH_PE_pcrel, "@LPStart");
@@ -702,7 +702,7 @@ MCSymbol *EHStreamer::emitExceptionTable() {
                 MCSymbolRefExpr::create(LandingPadRange->FragmentBeginLabel,
                                         Context),
                 MCSymbolRefExpr::create(Dot, Context), Context),
-            Asm->MAI.getCodePointerSize());
+            Asm->MAI.getABIPointerSize());
       }
 
       if (HasLEB128Directives)

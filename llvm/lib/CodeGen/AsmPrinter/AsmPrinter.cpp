@@ -3278,7 +3278,7 @@ bool AsmPrinter::doFinalization(Module &M) {
       OutStreamer->emitZeros(1);
       OutStreamer->emitValue(
           MCSymbolRefExpr::create(getSymbol(&GV), OutContext),
-          MAI.getCodePointerSize());
+          MAI.getABIPointerSize());
     }
   }
 
@@ -5213,7 +5213,7 @@ void AsmPrinter::emitXRayTable() {
     llvm_unreachable("Unsupported target");
   }
 
-  auto WordSizeBytes = MAI.getCodePointerSize();
+  auto WordSizeBytes = MAI.getABIPointerSize();
 
   // Now we switch to the instrumentation map section. Because this is done
   // per-function, we are able to create an index entry that will represent the
@@ -5334,7 +5334,7 @@ unsigned int AsmPrinter::getDwarfOffsetByteSize() const {
 }
 
 dwarf::FormParams AsmPrinter::getDwarfFormParams() const {
-  return {getDwarfVersion(), uint8_t(MAI.getCodePointerSize()),
+  return {getDwarfVersion(), uint8_t(MAI.getABIPointerSize()),
           OutStreamer->getContext().getDwarfFormat(),
           doesDwarfUseRelocationsAcrossSections()};
 }

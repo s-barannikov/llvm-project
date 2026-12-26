@@ -224,7 +224,7 @@ class SFrameEmitterImpl {
                        const MCCFIInstruction &CFI) {
     const MCAsmInfo &AI = Streamer.getContext().getAsmInfo();
     DWARFDataExtractorSimple data(CFI.getValues(), AI.isLittleEndian(),
-                                  AI.getCodePointerSize());
+                                  AI.getABIPointerSize());
 
     // Normally, both alignment factors are extracted from the enclosing Dwarf
     // FDE or CIE. We don't have one here. Alignments are used for scaling

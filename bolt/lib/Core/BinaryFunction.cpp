@@ -806,7 +806,7 @@ IndirectBranchType
 BinaryFunction::processIndirectBranch(MCInst &Instruction, unsigned Size,
                                       uint64_t Offset,
                                       uint64_t &TargetAddress) {
-  const unsigned PtrSize = BC.AsmInfo->getCodePointerSize();
+  const unsigned PtrSize = BC.AsmInfo->getABIPointerSize();
 
   // The instruction referencing memory used by the branch instruction.
   // It could be the branch instruction itself or one of the instructions
@@ -2167,7 +2167,7 @@ bool BinaryFunction::postProcessIndirectBranches(
       // Validate the tail call or jump table assumptions now that we know
       // basic block boundaries.
       if (BC.MIB->isTailCall(Instr) || BC.MIB->getJumpTable(Instr)) {
-        const unsigned PtrSize = BC.AsmInfo->getCodePointerSize();
+        const unsigned PtrSize = BC.AsmInfo->getABIPointerSize();
         MCInst *MemLocInstr;
         unsigned BaseRegNum, IndexRegNum;
         int64_t DispValue;

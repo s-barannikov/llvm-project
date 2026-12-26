@@ -400,7 +400,7 @@ public:
 
   void emitTCEntry(const MCSymbol &S, PPCMCExpr::Specifier Kind) override {
     const MCAsmInfo &MAI = Streamer.getContext().getAsmInfo();
-    const unsigned PointerSize = MAI.getCodePointerSize();
+    const unsigned PointerSize = MAI.getABIPointerSize();
     Streamer.emitValueToAlignment(Align(PointerSize));
     Streamer.emitValue(MCSymbolRefExpr::create(&S, Kind, Streamer.getContext()),
                        PointerSize);

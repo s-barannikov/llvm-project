@@ -25,7 +25,7 @@ PISAMCAsmInfo::PISAMCAsmInfo(const Triple &TT, const MCTargetOptions &Options)
   HasDotTypeDotSizeDirective = false;
 
   MinInstAlignment = 4;
-  CodePointerSize = 8;
+  ABIPointerSize = 8;
   HasFunctionAlignment = false;
 
   SeparatorString = ";";

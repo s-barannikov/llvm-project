@@ -24,7 +24,7 @@ SPIRVMCAsmInfo::SPIRVMCAsmInfo(const Triple &TT, const MCTargetOptions &Options)
 
   MinInstAlignment = 4;
 
-  CodePointerSize = 4;
+  ABIPointerSize = 4;
   CommentString = ";";
   HasFunctionAlignment = false;
 

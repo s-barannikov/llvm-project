@@ -56,7 +56,7 @@ MCSymbol *mcdwarf::emitListsTableHeaderStart(MCStreamer &S) {
   S.AddComment("Version");
   S.emitInt16(S.getContext().getDwarfVersion());
   S.AddComment("Address size");
-  S.emitInt8(S.getContext().getAsmInfo().getCodePointerSize());
+  S.emitInt8(S.getContext().getAsmInfo().getABIPointerSize());
   S.AddComment("Segment selector size");
   S.emitInt8(0);
   return End;
@@ -228,7 +228,7 @@ void MCDwarfLineTable::emitOne(
 
     if (LineEntry.IsEndEntry) {
       MCOS->emitDwarfAdvanceLineAddr(INT64_MAX, PrevLabel, CurrLabel,
-                                     asmInfo.getCodePointerSize());
+                                     asmInfo.getABIPointerSize());
       init();
       continue;
     }
@@ -274,7 +274,7 @@ void MCDwarfLineTable::emitOne(
     // line numbers and the increment of the address from the previous Label
     // and the current Label.
     MCOS->emitDwarfAdvanceLineAddr(LineDelta, PrevLabel, CurrLabel,
-                                   asmInfo.getCodePointerSize());
+                                   asmInfo.getABIPointerSize());
 
     Discriminator = 0;
     LastLine = LineEntry.getLine();
@@ -571,7 +571,7 @@ MCDwarfLineTableHeader::Emit(MCStreamer *MCOS, MCDwarfLineTableParams Params,
 
   // In v5, we get address info next.
   if (LineTableVersion >= 5) {
-    MCOS->emitInt8(context.getAsmInfo().getCodePointerSize());
+    MCOS->emitInt8(context.getAsmInfo().getABIPointerSize());
     MCOS->emitInt8(0); // Segment selector; same as EmitGenDwarfAranges.
   }
 
@@ -907,7 +907,7 @@ static void EmitGenDwarfAranges(MCStreamer *MCOS,
   // Figure the padding after the header before the table of address and size
   // pairs who's values are PointerSize'ed.
   const MCAsmInfo &asmInfo = context.getAsmInfo();
-  int AddrSize = asmInfo.getCodePointerSize();
+  int AddrSize = asmInfo.getABIPointerSize();
   int Pad = 2 * AddrSize - (Length & (2 * AddrSize - 1));
   if (Pad == 2 * AddrSize)
     Pad = 0;
@@ -1001,7 +1001,7 @@ static void EmitGenDwarfInfo(MCStreamer *MCOS,
   // The DWARF v5 header has unit type, address size, abbrev offset.
   // Earlier versions have abbrev offset, address size.
   const MCAsmInfo &AsmInfo = context.getAsmInfo();
-  int AddrSize = AsmInfo.getCodePointerSize();
+  int AddrSize = AsmInfo.getABIPointerSize();
   if (context.getDwarfVersion() >= 5) {
     MCOS->emitInt8(dwarf::DW_UT_compile);
     MCOS->emitInt8(AddrSize);
@@ -1145,7 +1145,7 @@ static MCSymbol *emitGenDwarfRanges(MCStreamer *MCOS) {
   auto &Sections = context.getGenDwarfSectionSyms();
 
   const MCAsmInfo &AsmInfo = context.getAsmInfo();
-  int AddrSize = AsmInfo.getCodePointerSize();
+  int AddrSize = AsmInfo.getABIPointerSize();
   MCSymbol *RangesSymbol;
 
   if (MCOS->getContext().getDwarfVersion() >= 5) {
@@ -1355,7 +1355,7 @@ static unsigned getSizeForEncoding(MCStreamer &streamer,
   default: llvm_unreachable("Unknown Encoding");
   case dwarf::DW_EH_PE_absptr:
   case dwarf::DW_EH_PE_signed:
-    return context.getAsmInfo().getCodePointerSize();
+    return context.getAsmInfo().getABIPointerSize();
   case dwarf::DW_EH_PE_udata2:
   case dwarf::DW_EH_PE_sdata2:
     return 2;
@@ -1956,7 +1956,7 @@ const MCSymbol &FrameEmitterImpl::EmitCIE(const MCDwarfFrameInfo &Frame) {
 
   if (CIEVersion >= 4) {
     // Address Size
-    Streamer.emitInt8(context.getAsmInfo().getCodePointerSize());
+    Streamer.emitInt8(context.getAsmInfo().getABIPointerSize());
 
     // Segment Descriptor Size
     Streamer.emitInt8(0);
@@ -2025,7 +2025,7 @@ const MCSymbol &FrameEmitterImpl::EmitCIE(const MCDwarfFrameInfo &Frame) {
   InitialCFAOffset = CFAOffset;
 
   // Padding
-  Streamer.emitValueToAlignment(Align(IsEH ? 4 : MAI.getCodePointerSize()));
+  Streamer.emitValueToAlignment(Align(IsEH ? 4 : MAI.getABIPointerSize()));
 
   Streamer.emitLabel(sectionEnd);
   return *sectionStart;
@@ -2102,7 +2102,7 @@ void FrameEmitterImpl::EmitFDE(const MCSymbol &cieStart,
   // The size of a .eh_frame section has to be a multiple of the alignment
   // since a null CIE is interpreted as the end. Old systems overaligned
   // .eh_frame, so we do too and account for it in the last FDE.
-  unsigned Alignment = LastInSection ? asmInfo.getCodePointerSize() : PCSize;
+  unsigned Alignment = LastInSection ? asmInfo.getABIPointerSize() : PCSize;
   Streamer.emitValueToAlignment(Align(Alignment));
 
   Streamer.emitLabel(fdeEnd);
@@ -2189,7 +2189,7 @@ void MCDwarfFrameEmitter::emit(MCObjectStreamer &Streamer, bool IsEH) {
       if (Frame.CompactUnwindEncoding == 0) continue;
       if (!SectionEmitted) {
         Streamer.switchSection(MOFI->getCompactUnwindSection());
-        Streamer.emitValueToAlignment(Align(AsmInfo.getCodePointerSize()));
+        Streamer.emitValueToAlignment(Align(AsmInfo.getABIPointerSize()));
         SectionEmitted = true;
       }
       NeedsEHFrameSection |=

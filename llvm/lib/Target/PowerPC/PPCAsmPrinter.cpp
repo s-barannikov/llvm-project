@@ -2070,7 +2070,7 @@ void PPCLinuxAsmPrinter::emitEndOfAsmFile(Module &M) {
   if (static_cast<const PPCTargetMachine &>(TM).hasGlibcHWCAPAccess())
     OutStreamer->emitSymbolValue(
         GetExternalSymbolSymbol("__parse_hwcap_and_convert_at_platform"),
-        MAI.getCodePointerSize());
+        MAI.getABIPointerSize());
   emitGNUAttributes(M);
 
   if (!TOC.empty()) {

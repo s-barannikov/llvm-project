@@ -149,7 +149,7 @@ MipsELFMCAsmInfo::MipsELFMCAsmInfo(const Triple &TheTriple,
       MipsABIInfo::computeTargetABI(TheTriple, Options.getABIName());
 
   if (TheTriple.isMIPS64() && !ABI.IsN32())
-    CodePointerSize = CalleeSaveStackSlotSize = 8;
+    ABIPointerSize = CalleeSaveStackSlotSize = 8;
 
   if (ABI.IsO32())
     InternalSymbolPrefix = "$";

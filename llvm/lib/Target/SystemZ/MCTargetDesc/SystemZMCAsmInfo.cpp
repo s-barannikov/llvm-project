@@ -34,7 +34,7 @@ SystemZMCAsmInfoELF::SystemZMCAsmInfoELF(const Triple &TT,
     : MCAsmInfoELF(TT, Options) {
   AssemblerDialect = AD_GNU;
   CalleeSaveStackSlotSize = 8;
-  CodePointerSize = 8;
+  ABIPointerSize = 8;
   Data64bitsDirective = "\t.quad\t";
   IsLittleEndian = false;
   MaxInstLength = 6;
@@ -53,7 +53,7 @@ SystemZMCAsmInfoGOFF::SystemZMCAsmInfoGOFF(const Triple &TT,
   AllowDollarAtStartOfIdentifier = true;
   AssemblerDialect = AD_HLASM;
   CalleeSaveStackSlotSize = 8;
-  CodePointerSize = 8;
+  ABIPointerSize = 8;
   CommentString = "*";
   UsesSetToEquateSymbol = true;
   IsHLASM = true;

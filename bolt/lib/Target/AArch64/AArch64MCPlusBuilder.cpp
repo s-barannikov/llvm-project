@@ -2938,7 +2938,7 @@ public:
         BF.getAddress() - BF.getOriginSection()->getAddress(), BF.getMaxSize());
 
     const BinaryContext &BC = BF.getBinaryContext();
-    unsigned CodePointerSize = BC.AsmInfo->getCodePointerSize();
+    unsigned CodePointerSize = BC.AsmInfo->getABIPointerSize();
     DataExtractor DE(FunctionContents, BC.AsmInfo->isLittleEndian());
     uint64_t Offset = 8;
     TargetAddress = DE.getUnsigned(&Offset, CodePointerSize);

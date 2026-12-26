@@ -108,7 +108,7 @@ Error BinaryFunction::parseLSDA(ArrayRef<uint8_t> LSDASectionData,
   DWARFDataExtractor Data(
       StringRef(reinterpret_cast<const char *>(LSDASectionData.data()),
                 LSDASectionData.size()),
-      BC.AsmInfo->isLittleEndian(), BC.AsmInfo->getCodePointerSize());
+      BC.AsmInfo->isLittleEndian(), BC.AsmInfo->getABIPointerSize());
   uint64_t Offset = getLSDAAddress() - LSDASectionAddress;
   assert(Data.isValidOffset(Offset) && "wrong LSDA address");
 

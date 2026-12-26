@@ -3237,7 +3237,7 @@ void DwarfDebug::emitDebugLocEntry(ByteStreamer &Streamer,
   // need to reference a base_type DIE the offset of that DIE is not yet known.
   // To deal with this we instead insert a placeholder early and then extract
   // it here and replace it with the real reference.
-  unsigned PtrSize = Asm->MAI.getCodePointerSize();
+  unsigned PtrSize = Asm->MAI.getABIPointerSize();
   DWARFDataExtractor Data(StringRef(DebugLocs.getBytes(Entry).data(),
                                     DebugLocs.getBytes(Entry).size()),
                           Asm->getDataLayout().isLittleEndian(), PtrSize);
@@ -3336,7 +3336,7 @@ void DwarfDebug::emitDebugLocValue(const AsmPrinter &AP, const DIBasicType *BT,
         // DW_OP_implicit_value for compatibility, and expressions with
         // remaining operations may need a scalar stack value rather than an
         // implicit value block.
-        unsigned GenericBitSize = AP.MAI.getCodePointerSize() * 8;
+        unsigned GenericBitSize = AP.MAI.getABIPointerSize() * 8;
         uint64_t TypeBitSize = BT->getSizeInBits();
         bool IsByteSized = TypeBitSize % 8 == 0;
         bool IsOutOfRange =
@@ -3515,7 +3515,7 @@ emitRangeList(DwarfDebug &DD, AsmPrinter *Asm, MCSymbol *Sym, const Ranges &R,
               unsigned OffsetPair, unsigned StartxLength, unsigned StartxEndx,
               unsigned EndOfList, StringRef (*StringifyEnum)(unsigned),
               bool ShouldUseBaseAddress, PayloadEmitter EmitPayload) {
-  auto Size = Asm->MAI.getCodePointerSize();
+  auto Size = Asm->MAI.getABIPointerSize();
   bool UseDwarf5 = DD.getDwarfVersion() >= 5;
 
   // Emit our symbol so we can find the beginning of the range.
@@ -3766,7 +3766,7 @@ void DwarfDebug::emitDebugARanges() {
   Asm->OutStreamer->switchSection(
       Asm->getObjFileLowering().getDwarfARangesSection());
 
-  unsigned PtrSize = Asm->MAI.getCodePointerSize();
+  unsigned PtrSize = Asm->MAI.getABIPointerSize();
 
   // Build a list of CUs used.
   std::vector<DwarfCompileUnit *> CUs;

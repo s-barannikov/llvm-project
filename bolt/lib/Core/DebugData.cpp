@@ -1105,7 +1105,7 @@ static inline void emitBinaryDwarfLineTable(
       } else {
         if (LastAddress == InvalidAddress)
           emitDwarfSetLineAddrAbs(*MCOS, Params, LineDelta, Address,
-                                  AsmInfo.getCodePointerSize());
+                                  AsmInfo.getABIPointerSize());
         else
           MCDwarfLineAddr::Emit(MCOS, Params, LineDelta, Address - LastAddress);
 
@@ -1142,7 +1142,7 @@ static inline void emitDwarfLineTable(
   for (const MCDwarfLineEntry &LineEntry : LineEntries) {
     if (LineEntry.getFlags() & DWARF2_FLAG_END_SEQUENCE) {
       MCOS->emitDwarfAdvanceLineAddr(INT64_MAX, LastLabel, LineEntry.getLabel(),
-                                     AsmInfo.getCodePointerSize());
+                                     AsmInfo.getABIPointerSize());
       FileNum = 1;
       LastLine = 1;
       Column = 0;
@@ -1196,7 +1196,7 @@ static inline void emitDwarfLineTable(
     // in line numbers and the increment of the address from the previous
     // Label and the current Label.
     MCOS->emitDwarfAdvanceLineAddr(LineDelta, LastLabel, Label,
-                                   AsmInfo.getCodePointerSize());
+                                   AsmInfo.getABIPointerSize());
     Discriminator = 0;
     LastLine = LineEntry.getLine();
     LastLabel = Label;
