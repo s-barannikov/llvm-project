@@ -240,6 +240,14 @@ Makes programs 10x faster by doing Special New Thing.
   only to allow incremental migration of LLVM IR tests, and will be removed in
   the near future.
 
+* ELF metadata sections `.stack_sizes`, `.llvm_bb_addr_map`, `.llvm.callgraph`,
+  `.llvm_sympart`, and `.llvm_jump_table_sizes` now store addresses using the
+  object file address size (the ELF class address width: 4 bytes for ELF32,
+  8 bytes for ELF64) instead of the target pointer width. AVR and MSP430, whose
+  16-bit pointers previously produced 2-byte addresses in ELF32 metadata, now
+  emit the 4-byte addresses expected by ELF readers. Other targets are
+  unaffected.
+
 ### Changes to building LLVM
 
 * The minimum required CMake version to build LLVM has been raised from 3.20.0

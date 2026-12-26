@@ -1,7 +1,16 @@
 ; RUN: llc < %s -mtriple=x86_64-linux -stack-size-section | FileCheck %s --check-prefix=CHECK --check-prefix=GROUPS
 
+; x32 is ELFCLASS32 with 4-byte pointers.
+; RUN: llc < %s -mtriple=x86_64-linux-gnux32 -stack-size-section | FileCheck %s --check-prefix=X32
+
 ; PS4 'as' does not recognize the section attribute "o".  So we have a simple .stack_sizes section on PS4.
 ; RUN: llc < %s -mtriple=x86_64-scei-ps4 -stack-size-section | FileCheck %s --check-prefix=CHECK --check-prefix=NOGROUPS
+
+; X32-LABEL: func1:
+; X32-NEXT: .Lfunc_begin0:
+; X32: .section .stack_sizes,"o",@progbits,.text{{$}}
+; X32-NEXT: .long .Lfunc_begin0
+; X32-NEXT: .byte 8
 
 ; CHECK-LABEL: func1:
 ; CHECK-NEXT: .Lfunc_begin0:

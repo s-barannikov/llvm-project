@@ -221,6 +221,11 @@ MCAsmInfoELF::MCAsmInfoELF(const Triple &TT, const MCTargetOptions &Options)
   // don't emit them.
   EmitELFStackSection = !TT.isOSSolaris();
 
+  // ELF has no 16-bit class; 16-bit targets use ELFCLASS32 objects with
+  // 4-byte addresses.
+  if (TT.isArch16Bit())
+    ObjectFileAddressSize = 4;
+
   HasIdentDirective = true;
   HasPreferredAlignment = true;
   WeakRefDirective = "\t.weak\t";

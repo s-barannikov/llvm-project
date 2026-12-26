@@ -93,6 +93,11 @@ protected:
   /// encoding width.
   unsigned ABIPointerSize = 4;
 
+  /// Width in bytes of an address stored in an object file. Zero means that
+  /// the target ABI pointer size is used. A target whose object file address
+  /// width differs from the ABI pointer size must set this.
+  unsigned ObjectFileAddressSize = 0;
+
   /// Size of the stack slot reserved for callee-saved registers, in bytes.
   /// Default is same as pointer size.
   unsigned CalleeSaveStackSlotSize = 4;
@@ -496,6 +501,12 @@ public:
 
   /// Get the default pointer size in bytes for the target ABI.
   unsigned getABIPointerSize() const { return ABIPointerSize; }
+
+  /// Get the width in bytes of an address stored in an object file.
+  unsigned getObjectFileAddressSize() const {
+    return ObjectFileAddressSize ? ObjectFileAddressSize
+                                 : getABIPointerSize();
+  }
 
   /// Get the callee-saved register stack slot
   /// size in bytes.

@@ -1545,6 +1545,7 @@ void AsmPrinter::emitBBAddrMapSection(const MachineFunction &MF) {
     FuncCFGProfile = BBSPR->getFunctionCFGProfile(MF.getFunction().getName());
 
   const MCSymbol *FunctionSymbol = getFunctionBegin();
+  unsigned ObjectFileAddressSize = MAI.getObjectFileAddressSize();
 
   OutStreamer->pushSection();
   OutStreamer->switchSection(BBAddrMapSection);
@@ -1571,7 +1572,7 @@ void AsmPrinter::emitBBAddrMapSection(const MachineFunction &MF) {
   const MCSymbol *PrevMBBEndSymbol = nullptr;
   if (!Features.MultiBBRange) {
     OutStreamer->AddComment("function address");
-    OutStreamer->emitSymbolValue(FunctionSymbol, getPointerSize());
+    OutStreamer->emitSymbolValue(FunctionSymbol, ObjectFileAddressSize);
     OutStreamer->AddComment("number of basic blocks");
     OutStreamer->emitULEB128IntValue(MF.size());
     PrevMBBEndSymbol = FunctionSymbol;
@@ -1595,7 +1596,7 @@ void AsmPrinter::emitBBAddrMapSection(const MachineFunction &MF) {
         Features.MultiBBRange && (MBB.isBeginSection() || MBB.isEntryBlock());
     if (IsBeginSection) {
       OutStreamer->AddComment("base address");
-      OutStreamer->emitSymbolValue(MBBSymbol, getPointerSize());
+      OutStreamer->emitSymbolValue(MBBSymbol, ObjectFileAddressSize);
       OutStreamer->AddComment("number of basic blocks");
       OutStreamer->emitULEB128IntValue(MBBSectionNumBlocks[MBB.getSectionID()]);
       PrevMBBEndSymbol = MBBSymbol;
@@ -1744,9 +1745,8 @@ void AsmPrinter::emitStackSizeSection(const MachineFunction &MF) {
   const MCSymbol *FunctionSymbol = getFunctionBegin();
   uint64_t StackSize =
       FrameInfo.getStackSize() + FrameInfo.getUnsafeStackSize();
-  const DataLayout &DL = getDataLayout();
   OutStreamer->emitSymbolValue(FunctionSymbol,
-                               DL.getPointerSize(DL.getProgramAddressSpace()));
+                               MAI.getObjectFileAddressSize());
   OutStreamer->emitULEB128IntValue(StackSize);
 
   OutStreamer->popSection();
@@ -1852,11 +1852,10 @@ void AsmPrinter::emitCallGraphSection(const MachineFunction &MF,
   // 6) For each unique direct callee, the callee's PC.
   // 7) Number of unique indirect target type IDs, if at least one exists.
   // 8) Each unique indirect target type id.
-  const DataLayout &DL = getDataLayout();
-  unsigned ProgramPointerSize = DL.getPointerSize(DL.getProgramAddressSpace());
+  unsigned ObjectFileAddressSize = MAI.getObjectFileAddressSize();
   OutStreamer->emitInt8(CallGraphSectionFormatVersion::V_0);
   OutStreamer->emitInt8(static_cast<uint8_t>(CGFlags));
-  OutStreamer->emitSymbolValue(getSymbol(&F), ProgramPointerSize);
+  OutStreamer->emitSymbolValue(getSymbol(&F), ObjectFileAddressSize);
   const auto *TypeId = extractNumericCGTypeId(F);
   if (IsIndirectTarget && TypeId)
     OutStreamer->emitInt64(TypeId->getZExtValue());
@@ -1866,7 +1865,7 @@ void AsmPrinter::emitCallGraphSection(const MachineFunction &MF,
   if (DirectCallees.size() > 0) {
     OutStreamer->emitULEB128IntValue(DirectCallees.size());
     for (const auto &CalleeSymbol : DirectCallees)
-      OutStreamer->emitSymbolValue(CalleeSymbol, ProgramPointerSize);
+      OutStreamer->emitSymbolValue(CalleeSymbol, ObjectFileAddressSize);
     FuncCGInfo.DirectCallees.clear();
   }
   if (IndirectCalleeTypeIDs.size() > 0) {
@@ -3278,7 +3277,7 @@ bool AsmPrinter::doFinalization(Module &M) {
       OutStreamer->emitZeros(1);
       OutStreamer->emitValue(
           MCSymbolRefExpr::create(getSymbol(&GV), OutContext),
-          MAI.getABIPointerSize());
+          MAI.getObjectFileAddressSize());
     }
   }
 
@@ -3642,12 +3641,11 @@ void AsmPrinter::emitJumpTableSizesSection(const MachineJumpTableInfo &MJTI,
 
   OutStreamer->switchSection(JumpTableSizesSection);
 
-  const DataLayout &DL = getDataLayout();
-  unsigned ProgramPointerSize = DL.getPointerSize(DL.getProgramAddressSpace());
+  unsigned ObjectFileAddressSize = MAI.getObjectFileAddressSize();
   for (unsigned JTI = 0, E = JT.size(); JTI != E; ++JTI) {
     const std::vector<MachineBasicBlock *> &JTBBs = JT[JTI].MBBs;
-    OutStreamer->emitSymbolValue(GetJTISymbol(JTI), ProgramPointerSize);
-    OutStreamer->emitIntValue(JTBBs.size(), ProgramPointerSize);
+    OutStreamer->emitSymbolValue(GetJTISymbol(JTI), ObjectFileAddressSize);
+    OutStreamer->emitIntValue(JTBBs.size(), ObjectFileAddressSize);
   }
 }
 
