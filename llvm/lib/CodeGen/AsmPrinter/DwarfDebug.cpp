@@ -3336,7 +3336,7 @@ void DwarfDebug::emitDebugLocValue(const AsmPrinter &AP, const DIBasicType *BT,
         // DW_OP_implicit_value for compatibility, and expressions with
         // remaining operations may need a scalar stack value rather than an
         // implicit value block.
-        unsigned GenericBitSize = AP.MAI.getABIPointerSize() * 8;
+        unsigned GenericBitSize = AP.getPointerSize() * 8;
         uint64_t TypeBitSize = BT->getSizeInBits();
         bool IsByteSized = TypeBitSize % 8 == 0;
         bool IsOutOfRange =

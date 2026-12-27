@@ -616,9 +616,9 @@ bool DwarfExpression::addExpression(
       unsigned BitOffset = Extract.getOffsetInBits();
       bool IsSigned = Extract.isSigned();
       unsigned DerefSize = 0;
-      //  Operations are done in the DWARF "generic type" whose size
-      // is the size of a pointer.
-      unsigned PtrSizeInBytes = CU.getAsmPrinter()->MAI.getABIPointerSize();
+      // Operations are done in the DWARF "generic type", which has the size
+      // of an address in the default address space.
+      unsigned PtrSizeInBytes = CU.getAsmPrinter()->getPointerSize();
 
       // If we have a memory location then dereference to get the value, though
       // we have to make sure we don't dereference any bytes past the end of the
